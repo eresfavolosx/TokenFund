@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="TokenFund">
-  <meta name="theme-color" content="#2979FF" />
+  <meta name="theme-color" content="#0a2441" />
   <meta name="description" content="Web-based cryptocurrency crowdfunding platform for time-sensitive non-profit causes.">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -52,18 +52,6 @@
 
   <script>
     $(document).ready(function() {
-      function close() {
-        var d = document.querySelector('.mdl-layout');
-        if (d && d.MaterialLayout) {
-          d.MaterialLayout.toggleDrawer();
-        }
-      }
-
-      var drawer = document.querySelector('.mdl-layout__drawer');
-      if (drawer) {
-        drawer.addEventListener('click', close);
-      }
-
       $('.maps').click(function() {
         $('.maps iframe').css("pointer-events", "auto");
       });
@@ -109,271 +97,41 @@
 
 
   <!-- Navigation -->
-  <!-- Simple header with scrollable tabs. -->
-  <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
-    <header class="mdl-layout__header header">
-      <div class="mdl-layout__header-row">
-        <!-- Title -->
-        <span class="mdl-layout-title"><a href="index.html" aria-label="TokenFund Home"><img id="logo" class="navLogo" src="Assets/IMG/token-fund-01.png" alt="TokenFund Logo"></a>
-      </span>
-        <a href="index.html">
-          <p class="navBar">Token<span class="navBarColor">Fund</span></p>
-        </a>
-        <!-- Add spacer, to align navigation to the right -->
-        <div class="mdl-layout-spacer"></div>
-        <!-- Navigation. We hide it in small screens. -->
-        <nav class="mdl-navigation mdl-layout--large-screen-only" aria-label="Primary Navigation">
-
-          <a class="mdl-navigation__link" href="#ourProgress">Progress</a>
-          <!-- <a class="mdl-navigation__link" href="">Prizes</a> -->
-          <a class="mdl-navigation__link" href="#whyDonate">Donate </a>
-          <a class="mdl-navigation__link" href="#Partners">Partners</a>
-          <a class="mdl-navigation__link" href="#whyBitcoin">Why Bitcoin</a>
-          <a class="mdl-navigation__link" href="#featuredIn">Featured</a>
-          <a class="mdl-navigation__link" href="#FAQ">FAQ</a>
-          <a class="mdl-navigation__link" href="#aboutUs">About </a>
-          <a class="mdl-navigation__link" href="#contactUs">Contact </a>
-
-
-        </nav>
-      </div>
-    </header>
-    <div class="mdl-layout__drawer mdl-layout--small-screen-only">
-      <span class="mdl-layout-title nav-logo2"><img id="logoNav" src="Assets/IMG/token-fund-01.png" alt="TokenFund Logo"></span>
-      <nav class="mdl-navigation" aria-label="Mobile Navigation">
-
-        <a class="mdl-navigation__link" href="#ourProgress"><i class="material-icons home2">arrow_upward</i> Progress</a>
-        <!-- <a class="mdl-navigation__link" href="">Prizes</a> -->
-        <a class="mdl-navigation__link" href="#whyDonate"><i class="material-icons home2">attach_money</i>Donate ?</a>
-        <a class="mdl-navigation__link" href="#Partners"><i class="material-icons home2">people</i>Partners</a>
-        <a class="mdl-navigation__link" href="#whyBitcoin"><i class="material-icons home2">help</i>Why Bitcoin</a>
-        <a class="mdl-navigation__link" href="#FAQ"><i class="material-icons home2">question_answer</i>FAQ</a>
-        <a class="mdl-navigation__link" href="#featuredIn"><i class="material-icons home2">whatshot</i>Featured </a>
-        <a class="mdl-navigation__link" href="#aboutUs"><i class="material-icons home2">contacts</i>About </a>
-        <a class="mdl-navigation__link" href="#contactUs"><i class="material-icons home2">contact_mail</i>Contact </a>
+  <a href="#ourProgress" class="skip-fund">Skip to progress</a>
+  <div class="fund-page">
+    <header class="fund-top">
+      <a class="fund-home" href="#Home"><img src="Assets/IMG/token-fund-01.png" alt="" width="40" height="40">TokenFund</a>
+      <button class="fund-menu" type="button" aria-controls="fund-sections" aria-expanded="false" hidden>Menu</button>
+      <nav id="fund-sections" aria-label="Campaign sections">
+        <a href="#ourProgress">Progress</a>
+        <a href="#whyDonate">Donate</a>
+        <a href="#Partners">Partners</a>
+        <a href="#whyBitcoin">Why Bitcoin</a>
+        <a href="#featuredIn">Featured</a>
+        <a href="#FAQ">FAQ</a>
+        <a href="#aboutUs">About</a>
+        <a href="#contactUs">Contact</a>
       </nav>
-    </div>
-    <main class="mdl-layout__content">
+    </header>
+    <main>
       <div class="page-content">
-        <!-- Your content goes here -->
-
-        <div class="containerHeader" id="Home">
-          <div class="row headerRow">
-            <div class="col-md-12 carouselPadding">
-              <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
-                <ol class="carousel-indicators">
-                  <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
-                  <li data-target="#carousel-example-generic" data-slide-to="1"></li>
-                  <li data-target="#carousel-example-generic" data-slide-to="2"></li>
-                </ol>
-                <div class="carousel-inner">
-                  <div class="item active">
-                    <img src="Assets/IMG/header.jpg" alt="Puerto Rico relief efforts first slide" class="carouselImage">
-                    <div class="carousel-caption">
-                      <!-- <div class="row">
-                        <div class="col-xs-12">
-                          <h1 class="sectionHeader4">Help Rebuild <span class="headerHighlight">Puerto Rico</span> </h1>
-                          <h2 class="sectionHeader5">Bitcoin Fund</h2>
-                          <div class="centerItem">
-                            <div class="row buttonRow">
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                      Donate Now
-                                                  </button>
-
-                                </div>
-
-                              </div>
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="secondaryButton mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                  View Gallery
-                                                </button>
-                                </div>
-
-                              </div>
-
-                            </div>
-                          </div>
-
-
-                        </div>
-                        <p class="creditText">Picture Credit: Ricardo Ardengo / AFP </p>
-                      </div> -->
-
-
-                    </div>
-                  </div>
-                  <div class="item">
-                    <img class="carouselImage" src="Assets/IMG/171020142325-puerto-rico-damage-0928-1280x720-min.jpg" alt="Puerto Rico hurricane recovery second slide">
-                    <div class="carousel-caption">
-                      <!-- <div class="row">
-                        <div class="col-xs-12">
-                          <h1 class="sectionHeader4">Help Rebuild <span class="headerHighlight">Puerto Rico</span> </h1>
-                          <h2 class="sectionHeader5">Bitcoin Fund</h2>
-                          <div class="centerItem">
-                            <div class="row buttonRow">
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                      Donate Now
-                                                  </button>
-
-                                </div>
-
-                              </div>
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="secondaryButton mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                  View Gallery
-                                                </button>
-                                </div>
-
-                              </div>
-
-                            </div>
-                          </div>
-
-
-                        </div>
-                        <p class="creditText">Picture Credit: Ricardo Ardengo / AFP </p>
-                      </div> -->
-
-
-                    </div>
-                  </div>
-                  <div class="item">
-                    <img class="carouselImage" src="Assets/IMG/ricardoarduengo.jpg" alt="Puerto Rico community resilience third slide">
-                    <div class="carousel-caption">
-                      <!-- <div class="row">
-                        <div class="col-xs-12">
-                          <h1 class="sectionHeader4">Help Rebuild <span class="headerHighlight">Puerto Rico</span> </h1>
-                          <h2 class="sectionHeader5">Bitcoin Fund</h2>
-                          <div class="centerItem">
-                            <div class="row buttonRow">
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                      Donate Now
-                                                  </button>
-
-                                </div>
-
-                              </div>
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="secondaryButton mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                  View Gallery
-                                                </button>
-                                </div>
-
-                              </div>
-
-                            </div>
-                          </div>
-
-
-                        </div>
-                        <p class="creditText">Picture Credit: Ricardo Ardengo / AFP </p>
-                      </div> -->
-
-
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-              <div class="paddingSection paddingSectionHeader">
-                <div class="containerBody">
-                  <div class="main-text ">
-                    <div class="col-md-12 text-center marginHeader">
-                      <div class="row">
-                        <div class="col-xs-12">
-                          <h1 class="sectionHeader4">Help Rebuild <span class="headerHighlight">Puerto Rico</span> </h1>
-                          <h2 class="sectionHeader5">Bitcoin Fund</h2>
-                          <div class="centerItem">
-                            <div class="row buttonRow">
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <button class="mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                  Donate Now
-                                              </button>
-
-                                </div>
-
-                              </div>
-                              <div class="col-xs-12 col-sm-6">
-                                <div class="containerButton">
-                                  <a href="https://photos.app.goo.gl/wPhk35Bo3dmAxHaq1" target="_blank"><button class="secondaryButton mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" >
-                                              View Gallery
-                                            </button></a>
-                                </div>
-
-                              </div>
-
-                            </div>
-                          </div>
-
-
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-
-
-                </div>
-              </div>
+        <section class="fund-hero" id="Home" aria-labelledby="fund-title">
+          <div class="fund-intro">
+            <p>Community relief fund</p>
+            <h1 id="fund-title">Help rebuild <span>Puerto Rico</span></h1>
+            <p class="fund-caption">Bitcoin fundraising prototype</p>
+            <div class="fund-actions">
+              <button type="button" data-toggle="modal" data-target="#exampleModal">Donate now</button>
+              <a href="https://photos.app.goo.gl/wPhk35Bo3dmAxHaq1" target="_blank" rel="noopener noreferrer">View gallery <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        </div>
-        <p class="creditText">Picture Credit: Ricardo Arduengo / AFP, Gerald Herbert AP, Ricardo Arduengo </p>
-        <!-- <div class="container-fluid containerHeader" id="Home">
-          <div class="frontColor">
-            <div class="paddingSection">
-              <div class="containerBody">
-
-
-                <div class="row">
-                  <div class="col-xs-12">
-                    <h1 class="sectionHeader4">Help Rebuild <span class="headerHighlight">Puerto Rico</span> </h1>
-                    <h2 class="sectionHeader5">Bitcoin Fund</h2>
-                    <div class="centerItem">
-                      <div class="row buttonRow">
-                        <div class="col-xs-12 col-sm-6">
-                          <div class="containerButton">
-                            <button class="mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                                Donate Now
-                                            </button>
-
-                          </div>
-
-                        </div>
-                        <div class="col-xs-12 col-sm-6">
-                          <div class="containerButton">
-                            <button class="secondaryButton mdl-button mdl-button-raised mdl-js-button mdl-button--raised mdl-button--colore applyButton mdl-js-ripple-effect" data-toggle="modal" data-target="#exampleModal">
-                                            View Gallery
-                                          </button>
-                          </div>
-
-                        </div>
-
-                      </div>
-                    </div>
-
-
-                  </div>
-                  <p class="creditText">Picture Credit: Ricardo Ardengo / AFP </p>
-                </div>
-
-
-
-              </div>
-            </div>
-          </div>
-
-        </div> -->
+          <figure class="fund-photos">
+            <img src="Assets/IMG/header.jpg" alt="Hurricane damage in Puerto Rico" fetchpriority="high">
+            <img src="Assets/IMG/171020142325-puerto-rico-damage-0928-1280x720-min.jpg" alt="Hurricane recovery in Puerto Rico">
+            <img src="Assets/IMG/ricardoarduengo.jpg" alt="Community relief efforts">
+            <figcaption>Photos by Ricardo Arduengo / AFP and Gerald Herbert / AP</figcaption>
+          </figure>
+        </section>
 
         <section class="color3" id="ourProgress">
           <div class="container-fluid color1">
@@ -381,7 +139,7 @@
               <div class="row">
                 <div class="col-xs-12">
                   <p class="sectionHeader1">
-                    How are we doing so far ?
+                    Fundraising progress
 
                   </p>
                 </div>
@@ -1276,6 +1034,7 @@
       </div>
     </div>
 
+  <script src="Assets/JS/navigation.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
 
   <!-- Bootstrap Core JavaScript -->
