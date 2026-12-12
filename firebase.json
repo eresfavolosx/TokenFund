@@ -4,6 +4,7 @@
   },
   "hosting": {
     "public": "public",
+    "ignore": ["**/.*", "**/.idea/**", "**/node_modules/**"],
     "rewrites": [
       {
         "source": "**",
