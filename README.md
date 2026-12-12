@@ -36,3 +36,7 @@ git clone https://github.com/eresfavolosx/TokenFund.git
 cd TokenFund
 npx serve public
 ```
+
+## Local verification
+
+The site serves static files from `public/`. It needs no installed npm runtime packages. Run `npm test` for offline telemetry fixtures and `python3 -m http.server --bind 127.0.0.1 --directory public 8080` for the preview. Sample fallback figures are illustrative. The CLI used for hosting is separate from browser dependencies.
