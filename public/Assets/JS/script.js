@@ -32,28 +32,35 @@ $(document).ready(function () {
     });
   }
 
-  function renderTelemetry(balanceBtc, rates) {
-    var safeBtc = Number.isFinite(balanceBtc) && balanceBtc >= 0 ? balanceBtc : 0;
-    var activeRates = rates && rates.USD && Number.isFinite(Number(rates.USD.last)) ? rates : DEFAULT_RATES;
-    var usdRate = Number(activeRates.USD.last) || DEFAULT_RATES.USD.last;
-    var goalBtc = Number(round2(GOAL_USD / usdRate));
+  function validQuote(entry) {
+    return entry && Number.isFinite(entry.last) && entry.last > 0;
+  }
 
-    $('#walletData').text(safeBtc.toFixed(4) + ' BTC out of ' + goalBtc.toFixed(2) + ' BTC');
-    updateProgressBar(((safeBtc * usdRate) / GOAL_USD) * 100);
+  function renderTelemetry(balanceBtc, rates) {
+    var hasBalance = Number.isFinite(balanceBtc) && balanceBtc >= 0;
+    var safeBtc = hasBalance ? balanceBtc : 0;
+    var hasUsd = rates && validQuote(rates.USD);
+    var usdRate = hasUsd ? rates.USD.last : DEFAULT_RATES.USD.last;
+    var goalBtc = GOAL_USD / usdRate;
+    var isLive = hasBalance && hasUsd;
+    var sample = 'Sample only · ';
+
+    $('#walletData').text((isLive ? '' : sample) + safeBtc.toFixed(4) + ' BTC out of ' + goalBtc.toFixed(2) + ' BTC');
+    if (progressEl) progressEl.hidden = !isLive;
+    updateProgressBar(isLive ? ((safeBtc * usdRate) / GOAL_USD) * 100 : 0);
 
     var currencies = ['USD', 'EUR', 'JPY', 'GBP', 'CHF', 'CAD'];
     currencies.forEach(function (code) {
-      var entry = activeRates[code] || DEFAULT_RATES[code];
-      var rate = Number(entry.last) || DEFAULT_RATES[code].last;
-      var symbol = entry.symbol || '';
+      var hasQuote = hasUsd && validQuote(rates[code]);
+      var entry = hasQuote ? rates[code] : DEFAULT_RATES[code];
+      var rate = entry.last;
+      var symbol = entry.symbol || DEFAULT_RATES[code].symbol;
       var raised = round2(safeBtc * rate);
-      var target = code === 'USD' ? '100000.00' : round2(goalBtc * rate);
-      $('#' + code + 'Data').text(symbol + raised + ' ' + code + ' out of ' + symbol + target + ' ' + code);
+      var target = round2(code === 'USD' ? GOAL_USD : goalBtc * rate);
+      var label = isLive && hasQuote ? '' : sample;
+      $('#' + code + 'Data').text(label + symbol + raised + ' ' + code + ' out of ' + symbol + target + ' ' + code);
     });
   }
-
-  // Render immediate baseline so UI never hangs on "Loading Data..."
-  renderTelemetry(0, DEFAULT_RATES);
 
   // Fetch live BTC address balance and currency ticker asynchronously without blocking the main thread
   var balancePromise = $.ajax({
@@ -62,11 +69,11 @@ $(document).ready(function () {
     timeout: 6000
   }).then(
     function (data) {
-      var raw = data && typeof data.final_balance === 'number' ? data.final_balance : 0;
-      return raw / Math.pow(10, 8);
+      var raw = data && data.final_balance;
+      return Number.isSafeInteger(raw) && raw >= 0 ? raw / 1e8 : null;
     },
     function () {
-      return 0;
+      return null;
     }
   );
 
@@ -76,10 +83,10 @@ $(document).ready(function () {
     timeout: 6000
   }).then(
     function (data) {
-      return data || DEFAULT_RATES;
+      return data;
     },
     function () {
-      return DEFAULT_RATES;
+      return null;
     }
   );
 
